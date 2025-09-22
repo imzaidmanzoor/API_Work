@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Islamabad Weather (No API Key)</title>
+</head>
+<body>
+  <h2>Weather in Islamabad</h2>
+  <div id="weather"></div>
+
+  <script>
+    var xhr = new XMLHttpRequest();
+    var url = "https://api.open-meteo.com/v1/forecast?latitude=33.6844&longitude=73.0479&current_weather=true";
+
+    xhr.open("GET", url, true);
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState === 4 && xhr.status === 200) {
+        var data = JSON.parse(xhr.responseText);
+
+        var temp = data.current_weather.temperature;
+        var wind = data.current_weather.windspeed;
+
+        document.getElementById("weather").innerHTML =
+          "Temperature: " + temp + " °C <br>" +
+          "Wind Speed: " + wind + " km/h";
+      }
+    };
+    xhr.send();
+  </script>
+</body>
+</html>
